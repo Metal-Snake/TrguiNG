@@ -705,6 +705,13 @@
         },
         "hide": "Ocultar",
         "quit": "Salir",
-        "minimize": "Minimizar"
+        "minimize": "Minimizar",
+        "about": "Acerca de {{app}}",
+        "services": "Servicios",
+        "hideApp": "Ocultar {{app}}",
+        "hideOthers": "Ocultar otros",
+        "showAll": "Mostrar todo",
+        "file": "Archivo",
+        "addTorrentFile": "Añadir archivo torrent…"
     }
 }

@@ -226,8 +226,10 @@ fn main() {
     #[cfg(target_os = "macos")]
     let app_builder = app_builder
         .menu(macos::make_menu)
-        .on_menu_event(|app, event| if event.id().as_ref() == "appquit" {
-            tray::exit(app.clone());
+        .on_menu_event(|app, event| match event.id().as_ref() {
+            macos::QUIT_MENU_ID => tray::exit(app.clone()),
+            macos::ADD_TORRENT_MENU_ID => macos::add_torrent_from_menu(app),
+            _ => {}
         });
 
     let app = app_builder

@@ -694,6 +694,13 @@
         },
         "hide": "Hide",
         "quit": "Quit",
-        "minimize": "Minimize"
+        "minimize": "Minimize",
+        "about": "About {{app}}",
+        "services": "Services",
+        "hideApp": "Hide {{app}}",
+        "hideOthers": "Hide Others",
+        "showAll": "Show All",
+        "file": "File",
+        "addTorrentFile": "Add Torrent File…"
     }
 }

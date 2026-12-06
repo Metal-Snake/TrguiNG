@@ -32,7 +32,7 @@ import type { ModalCallbacks } from "./modals/servermodals";
 import type { HotkeyHandlers } from "hotkeys";
 import { useHotkeysContext } from "hotkeys";
 import { useHotkeys } from "@mantine/hooks";
-import { modKeyString } from "trutil";
+import { modKeyString, nativeMenuSafeHotkeyString } from "trutil";
 import { useServerSelectedTorrents } from "rpc/torrent";
 import { ConfigContext } from "config";
 import { useTranslation } from "react-i18next";
@@ -261,7 +261,7 @@ function Toolbar(props: ToolbarProps) {
                     <Icon.FileArrowDownFill size="1.5rem" color="var(--mantine-color-green-8)" />
                 </ToolbarButton>
                 <ToolbarButton
-                    title={t("toolbar.addMagnetLink", { hotkey: `${modKeyString()} M` })}
+                    title={t("toolbar.addMagnetLink", { hotkey: nativeMenuSafeHotkeyString("M") })}
                     onClick={() => { props.modals.current?.addMagnet(); }}
                 >
                     <Icon.MagnetFill size="1.5rem" color="var(--mantine-color-green-8)" />
@@ -341,7 +341,7 @@ function Toolbar(props: ToolbarProps) {
                         <Menu.Item
                             leftSection={<Icon.CircleFill color="var(--mantine-color-orange-7)" />}
                             onClick={handlers.setPriorityHigh}
-                            rightSection={<Kbd>{`${modKeyString()} H`}</Kbd>}
+                            rightSection={<Kbd>{nativeMenuSafeHotkeyString("H")}</Kbd>}
                         >
                             {t("toolbar.priorityHigh")}
                         </Menu.Item>

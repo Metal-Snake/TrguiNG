@@ -148,6 +148,16 @@ export function modKeyString() {
     return navigator.platform.startsWith("Mac") ? "⌘" : "ctrl";
 }
 
+// Hotkeys whose ⌘ combination belongs to a native macOS menu item
+// (⌘H "Hide", ⌘M "Minimize") use ⌃ on macOS instead and the mod key elsewhere.
+export function nativeMenuSafeHotkey(key: string) {
+    return navigator.platform.startsWith("Mac") ? `ctrl + ${key}` : `mod + ${key}`;
+}
+
+export function nativeMenuSafeHotkeyString(key: string) {
+    return navigator.platform.startsWith("Mac") ? `⌃ ${key}` : `${modKeyString()} ${key}`;
+}
+
 export function decodeMagnetLink(magnet: string) {
     const params = magnet.substring(8).split("&").map((p) => {
         const eqIndex = p.indexOf("=");

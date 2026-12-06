@@ -17,7 +17,9 @@
  */
 
 import { useHotkeys } from "@mantine/hooks";
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
+import { nativeMenuSafeHotkey } from "trutil";
+const { appWindow } = await import(/* webpackChunkName: "taurishim" */"taurishim");
 
 export interface HotkeyHandlers {
     addTorrent: () => void,
@@ -75,13 +77,13 @@ export function useAppHotkeys() {
 
     useHotkeys([
         ["mod + O", () => { hk.run("addTorrent"); }],
-        ["mod + M", () => { hk.run("addMagnet"); }],
+        [nativeMenuSafeHotkey("M"), () => { hk.run("addMagnet"); }],
         ["F3", () => { hk.run("start"); }],
         ["F4", () => { hk.run("pause"); }],
         ["delete", () => { hk.run("remove"); }],
         ["F6", () => { hk.run("move"); }],
         ["F7", () => { hk.run("setLabels"); }],
-        ["mod + H", () => { hk.run("setPriorityHigh"); }],
+        [nativeMenuSafeHotkey("H"), () => { hk.run("setPriorityHigh"); }],
         ["mod + N", () => { hk.run("setPriorityNormal"); }],
         ["mod + L", () => { hk.run("setPriorityLow"); }],
         ["F8", () => { hk.run("toggleAltSpeedMode"); }],
@@ -90,4 +92,16 @@ export function useAppHotkeys() {
         ["mod + F", () => { hk.run("focusSearch"); }],
         ["mod + C", () => { hk.run("copyToClipboard"); }],
     ]);
+
+    // On macOS the native "File > Add Torrent File…" menu item owns ⌘O and sends this event instead.
+    useEffect(() => {
+        const listenResult = appWindow.listen("menu-add-torrent", () => {
+            hk.run("addTorrent");
+        });
+        return () => {
+            void listenResult.then((unlisten) => {
+                unlisten();
+            });
+        };
+    }, [hk]);
 }
